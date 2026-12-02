@@ -63,7 +63,7 @@ const organizationSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
 
-    <meta name="theme-color" content="#0a0b10" />
+    <meta name="theme-color" content="#081029" />
 
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
 
@@ -72,6 +72,8 @@ const organizationSchema = {
     </script>
   </head>
   <body class="overflow-x-hidden">
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+    <div class="cursor-glow" data-cursor-glow aria-hidden="true"></div>
     <Header />
     <main>
       <slot />
