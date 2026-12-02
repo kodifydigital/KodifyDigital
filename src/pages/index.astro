@@ -36,11 +36,11 @@ import { SERVICES } from "../data/services";
         Software studio &middot; Kajang, Selangor
       </p>
 
-      <h1 class="reveal mt-8 max-w-5xl font-display text-[13vw] font-semibold leading-[0.95] tracking-tight text-paper sm:text-[9vw] lg:text-[6.4vw]">
-        We build software that <span class="text-signal">fits</span> the way you work.
+      <h1 class="reveal mt-8 max-w-5xl font-display text-4xl font-semibold leading-[0.95] tracking-tight text-paper sm:text-5xl lg:text-[3.5rem]">
+        We build software that <span class="text-signal rotator" data-rotator data-words="fits,scales,ships,lasts" aria-label="fits">fits</span> the way you work.
       </h1>
 
-      <p class="reveal mt-8 max-w-xl text-lg text-paper/65" data-delay="80">
+      <p class="reveal mt-8 max-w-xl text-base text-paper/65" data-delay="80">
         Kodify Digital designs and engineers custom software, web & mobile apps, and connected
         systems for businesses across Malaysia — from first sketch to production, and everything
         after.
@@ -63,34 +63,33 @@ import { SERVICES } from "../data/services";
       </div>
       </div>
 
-      <div class="reveal hero-console" data-delay="220">
-        <div class="flex items-center justify-between border-b border-ink-line px-5 py-4">
-          <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/50">
-            <span class="status-dot h-2 w-2 rounded-full bg-signal"></span>
-            KODIFY / CORE SYSTEMS
-          </div>
-          <span class="font-mono text-[10px] text-signal">LIVE</span>
+      <div class="reveal hero-stage" data-delay="220">
+        <div class="hero-3d" data-hero-3d data-scene="core" aria-hidden="true"></div>
+        <div class="hero-stage-ring" aria-hidden="true"></div>
+
+        <div class="hero-chip hero-chip-one" aria-hidden="true">
+          <span class="status-dot h-1.5 w-1.5 rounded-full bg-signal"></span> WEB &amp; MOBILE
         </div>
-        <div class="space-y-6 p-5 sm:p-7">
-          <div class="flex items-end justify-between">
-            <div>
-              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/40">Build capacity</p>
-              <p class="mt-2 font-display text-5xl font-semibold text-paper">∞</p>
+        <div class="hero-chip hero-chip-two" aria-hidden="true">CLOUD &middot; API</div>
+        <div class="hero-chip hero-chip-three" aria-hidden="true">AI &middot; AUTOMATION</div>
+
+        <div class="hero-console hero-console-mini" data-tilt>
+          <div class="flex items-center justify-between border-b border-ink-line px-4 py-3">
+            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/50">
+              <span class="status-dot h-2 w-2 rounded-full bg-signal"></span>
+              KODIFY / CORE
             </div>
-            <p class="font-mono text-xs text-signal">/ ready to ship</p>
+            <span class="font-mono text-[10px] text-signal">LIVE</span>
           </div>
-          <div class="telemetry-bars" aria-hidden="true">
-            {Array.from({ length: 24 }).map((_, i) => <span style={`--bar-height: ${28 + ((i * 17) % 68)}%`}></span>)}
-          </div>
-          <div class="space-y-3 border-t border-ink-line pt-5 font-mono text-[11px] text-paper/55">
+          <div class="space-y-2 p-4 font-mono text-[11px] text-paper/55">
             <p><span class="text-signal">01</span> &nbsp; mapping workflow architecture...</p>
             <p><span class="text-signal">02</span> &nbsp; deploying human-shaped interfaces...</p>
             <p><span class="text-signal">03</span> &nbsp; <span class="text-paper">all systems operational</span><span class="cursor-block ml-1 inline-block h-3 w-1 bg-signal align-[-2px]"></span></p>
           </div>
-        </div>
-        <div class="flex justify-between border-t border-ink-line px-5 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-paper/35">
-          <span>Latency 12ms</span>
-          <span data-live-time>00:00:00 MYT</span>
+          <div class="flex justify-between border-t border-ink-line px-4 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-paper/35">
+            <span>Latency 12ms</span>
+            <span data-live-time>00:00:00 MYT</span>
+          </div>
         </div>
       </div>
     </div>
@@ -99,13 +98,13 @@ import { SERVICES } from "../data/services";
       <div class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-ink-line px-6 sm:grid-cols-4 lg:px-10">
         {
           [
-            ["7+", "Service lines"],
-            ["100%", "Custom-built"],
+            ["7|+", "Service lines"],
+            ["100|%", "Custom-built"],
             ["MY", "Based & remote-ready"],
             ["24/7", "Systems monitored"],
           ].map(([value, label], i) => (
             <div class="reveal px-2 py-6 sm:px-6" data-delay={i * 80}>
-              <p class="font-display text-3xl font-semibold text-paper">{value}</p>
+              <p class="font-display text-2xl font-semibold text-paper" data-count={value.includes("|") ? value.split("|")[0] : undefined} data-suffix={value.includes("|") ? value.split("|")[1] : undefined}>{value.replace("|", "")}</p>
               <p class="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-paper/45">{label}</p>
             </div>
           ))
@@ -115,15 +114,29 @@ import { SERVICES } from "../data/services";
   </section>
 
   <!-- Marquee -->
-  <div class="overflow-hidden border-y border-ink-line bg-ink-soft py-5">
+  <div class="marquee-band overflow-hidden border-y border-ink-line bg-ink-soft py-6">
     <div class="animate-marquee flex w-max gap-10 whitespace-nowrap">
       {
         Array.from({ length: 2 }).map(() => (
           <div class="flex items-center gap-10">
             {SERVICES.map((s) => (
-              <span class="flex items-center gap-3 font-mono text-sm uppercase tracking-[0.14em] text-paper/40">
+              <span class="flex items-center gap-3 font-display text-xl font-semibold uppercase tracking-tight text-paper/85 sm:text-3xl">
                 {s.title}
-                <span class="text-signal">&#9670;</span>
+                <span class="text-signal text-xl">&#9670;</span>
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <div class="marquee-reverse mt-3 flex w-max gap-10 whitespace-nowrap">
+      {
+        Array.from({ length: 2 }).map(() => (
+          <div class="flex items-center gap-10">
+            {SERVICES.map((s) => (
+              <span class="outline-text flex items-center gap-3 font-display text-xl font-semibold uppercase tracking-tight sm:text-3xl">
+                {s.title}
+                <span class="text-signal text-xl">&#9679;</span>
               </span>
             ))}
           </div>
@@ -138,7 +151,7 @@ import { SERVICES } from "../data/services";
       <div class="reveal flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">What we do</p>
-          <h2 class="mt-4 max-w-lg font-display text-4xl font-semibold tracking-tight text-paper sm:text-5xl">
+          <h2 class="mt-4 max-w-lg font-display text-3xl font-semibold tracking-tight text-paper sm:text-4xl">
             One team, the full software stack.
           </h2>
         </div>
@@ -152,7 +165,7 @@ import { SERVICES } from "../data/services";
           SERVICES.map((service, i) => (
             <a
               href={`/services#${service.slug}`}
-              class="reveal group relative flex min-h-[15rem] flex-col justify-between bg-ink p-8 transition-colors hover:bg-ink-soft"
+              class="reveal group card-spot tilt-3d relative flex min-h-[15rem] flex-col justify-between bg-ink p-8 transition-colors hover:bg-ink-soft" data-tilt
               data-delay={(i % 3) * 90}
             >
               <div class="flex items-center justify-between">
@@ -206,11 +219,11 @@ import { SERVICES } from "../data/services";
   <section class="relative overflow-hidden border-y border-ink-line bg-paper py-28 text-ink">
     <div class="mx-auto max-w-7xl px-6 lg:px-10">
       <p class="reveal font-mono text-xs uppercase tracking-[0.2em] text-ink/50">How we work</p>
-      <h2 class="reveal mt-4 max-w-xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+      <h2 class="reveal mt-4 max-w-xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">
         A process built for clarity, not ceremony.
       </h2>
 
-      <div class="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="process-grid reveal relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {
           [
             ["01", "Discover", "We dig into your workflow, constraints, and goals before writing a line of code."],
@@ -218,8 +231,8 @@ import { SERVICES } from "../data/services";
             ["03", "Build", "Iterative delivery with working software in your hands early and often."],
             ["04", "Support", "Launch is the start. We monitor, patch, and evolve the system with you."],
           ].map(([num, title, copy], i) => (
-            <div class="reveal border-t border-ink/15 pt-6" data-delay={i * 80}>
-              <p class="font-mono text-sm text-ink/40">{num}</p>
+            <div class="reveal process-step border-t border-ink/15 pt-6" data-delay={i * 160}>
+              <p class="process-num font-display text-4xl font-semibold">{num}</p>
               <p class="mt-3 font-display text-xl font-semibold">{title}</p>
               <p class="mt-2 text-sm leading-relaxed text-ink/60">{copy}</p>
             </div>
@@ -236,11 +249,12 @@ import { SERVICES } from "../data/services";
       <div class="aurora-blob aurora-blob-one"></div>
       <div class="aurora-blob aurora-blob-two"></div>
     </div>
+    <div class="page-3d cta-3d" data-scene="contact" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-4xl text-center">
-      <h2 class="reveal font-display text-5xl font-semibold leading-tight tracking-tight text-paper sm:text-6xl">
+      <h2 class="reveal font-display text-4xl font-semibold leading-tight tracking-tight text-paper sm:text-5xl">
         Have a project in mind? <span class="text-signal">Let's talk.</span>
       </h2>
-      <p class="reveal mt-6 text-lg text-paper/60" data-delay="80">
+      <p class="reveal mt-6 text-base text-paper/60" data-delay="80">
         Tell us what you're building — we'll reply with next steps, not a sales script.
       </p>
       <a

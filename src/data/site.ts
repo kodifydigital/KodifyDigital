@@ -4,7 +4,7 @@ export const SITE = {
   description:
     "Kodify Digital is a software engineering studio in Kajang, Selangor building custom software, web & mobile apps, and IT systems that fit the way businesses actually work.",
   url: "https://kodifydigital.com",
-  email: "zulhamdimalek@gmail.com",
+  email: "kodifydigital@gmail.com",
   phone: "013-581 8932",
   phoneHref: "+60135818932",
   address: "Kajang, Selangor, Malaysia",

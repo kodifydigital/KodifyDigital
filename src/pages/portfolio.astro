@@ -19,12 +19,13 @@ const ACCENTS = {
       <div class="aurora-blob aurora-blob-one"></div>
       <div class="aurora-blob aurora-blob-two"></div>
     </div>
+    <div class="page-3d" data-scene="portfolio" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-7xl">
       <p class="reveal font-mono text-xs uppercase tracking-[0.2em] text-signal">Portfolio</p>
-      <h1 class="reveal mt-6 max-w-2xl font-display text-5xl font-semibold leading-[1.02] tracking-tight text-paper sm:text-6xl">
+      <h1 class="reveal mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.02] tracking-tight text-paper sm:text-5xl">
         Selected work, growing every quarter.
       </h1>
-      <p class="reveal mt-6 max-w-xl text-lg text-paper/60" data-delay="80">
+      <p class="reveal mt-6 max-w-xl text-base text-paper/60" data-delay="80">
         We're populating detailed case studies as current projects wrap. In the meantime, here's
         the shape of what we build.
       </p>
@@ -57,8 +58,9 @@ const ACCENTS = {
         {
           PORTFOLIO_ITEMS.map((item, i) => (
             <article
-              class="portfolio-card reveal group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl border border-ink-line bg-ink-soft p-7"
+              class="portfolio-card tilt-3d card-spot reveal group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl border border-ink-line bg-ink-soft p-7"
               data-portfolio-card
+              data-tilt
               data-category={item.category}
               data-year={item.year}
               data-order={i}
@@ -92,7 +94,7 @@ const ACCENTS = {
   </section>
 
   <section class="relative overflow-hidden border-y border-ink-line bg-paper px-6 py-24 text-center text-ink lg:px-10">
-    <h2 class="reveal mx-auto max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+    <h2 class="reveal mx-auto max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">
       Want to be the next case study?
     </h2>
     <a
